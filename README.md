@@ -2,7 +2,19 @@
 
 A parameterized, synthesizable **True Dual-Port RAM Controller** implemented in **Verilog HDL** with real-time collision detection, round-robin write–write arbitration, write-priority read–write handling, and a self-checking verification testbench.
 
-Designed as part of the **Digital Design / RTL Design** course project at **IIT Guwahati** (Department of Electronics and Electrical Engineering, Group 22) and targeted at the **Avnet ZedBoard** (`xc7z020clg484-1` / Xilinx Zynq-7000 SoC) in Vivado.
+Designed as part of the **Computer Architecture** course project under **Prof. Gaurav Trivedi** at **IIT Guwahati** (Department of Electronics and Electrical Engineering) and targeted at the **Avnet ZedBoard** (`xc7z020clg484-1` / Xilinx Zynq-7000 SoC) in Vivado.
+
+## Team Members & Contributions
+
+This project was completed by a group of 5 members (**Group 22**, Department of Electronics and Electrical Engineering, IIT Guwahati): **Bhavesh Kumar**, **Avidha Pan**, **Ayan Bain**, **Atul Raj**, and **Aaryan Kumar**. Detailed contributions for each member are documented in Section 8 of [`Report/Report.pdf`](Report/Report.pdf) and summarized below:
+
+| Member | Name | Contribution |
+| :--- | :--- | :--- |
+| Member 1 | Bhavesh Kumar | Designed and implemented the parameterized `true_dual_port_ram` module, including dual-port read/write operation, memory array, address handling, data input/output, and synchronous operation. Verified independent Port A and Port B memory accesses. |
+| Member 2 | Avidha Pan | Designed the `collision_detector` and `collision_arbiter` modules. Implemented write–write and read–write collision detection and arbitration logic with round-robin fairness for repeated write–write conflicts. |
+| Member 3 | Ayan Bain | Developed the Port A and Port B `memory_controller` logic and `port_interface` request-handling modules. Managed valid requests, write enables, addresses, data transfer, grants/ready signals, and operation completion. |
+| Member 4 | Atul Raj | Integrated all modules into the `industrial_ram_top` system. Connected the controllers, collision detector, arbiter, and true dual-port RAM under a common clock architecture and verified signal flow and parameterized connections. |
+| Member 5 | Aaryan Kumar | Developed the self-checking testbench (`industrial_ram_top_tb.v`) covering normal, simultaneous non-colliding, write–write, read–write, and read–read accesses, arbitration fairness, and data integrity. Performed Vivado synthesis/implementation analysis and collected timing, utilization, and power reports. |
 
 ---
 
@@ -88,3 +100,4 @@ Dual Port Ram Controller/
 │   └── true_dual_port_ram.v       # Parameterized synchronous true dual-port RAM
 └── tb/
     └── industrial_ram_top_tb.v    # Self-checking behavioral testbench
+```
